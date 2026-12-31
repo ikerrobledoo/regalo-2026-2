@@ -1,104 +1,99 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b24">
-<title>Un regalo para ti · 2027</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<title>Un regalo para ti · Fin de año 2026</title>
 <style>
-:root{--ink:#fff8e9;--gold:#f7d27b;--red:#c94f50;--green:#12392f;--deep:#0b211c}
-*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 20%,#285743 0,#12392f 42%,#081d19 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
-.wrap{width:min(980px,100%);margin:auto;padding:26px 18px 50px;text-align:center;position:relative}
-.kicker{font:600 11px/1.4 system-ui;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:12px}
-h1{font-size:clamp(34px,7vw,64px);line-height:1.02;margin:12px 0;color:#fff4d8;text-shadow:0 4px 20px #0006}
-.sub{font:16px/1.55 system-ui;color:#e3e8d8;max-width:620px;margin:0 auto 20px}
-.scene{position:relative;min-height:500px;display:grid;grid-template-columns:1fr minmax(230px,360px) 1fr;align-items:end;gap:8px;margin:5px auto 0;max-width:850px}
-.tree{grid-column:2;grid-row:1;align-self:end;position:relative;height:430px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 16px 18px #0005)}
-.tree-shape{position:absolute;bottom:40px;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:370px solid #176345}
-.tree-shape:before{content:"";position:absolute;left:-125px;top:105px;border-left:125px solid transparent;border-right:125px solid transparent;border-bottom:300px solid #1d7950}
-.tree-shape:after{content:"";position:absolute;left:-98px;top:205px;border-left:98px solid transparent;border-right:98px solid transparent;border-bottom:230px solid #258557}
-.trunk{position:absolute;bottom:10px;width:48px;height:68px;background:#74472c;border-radius:5px}
-.star{position:absolute;top:0;font-size:54px;color:#ffdf7b;text-shadow:0 0 24px #ffe38b;animation:twinkle 1.8s infinite alternate;z-index:3}
-.lights{position:absolute;inset:90px 20px 55px;z-index:2;font:24px system-ui;letter-spacing:20px;line-height:2.5;color:#ffdf79;text-shadow:0 0 12px #fff}
-.bauble{position:absolute;z-index:3;font-size:25px;filter:drop-shadow(0 3px 4px #0005);animation:sway 3s ease-in-out infinite alternate}
-.bauble.b1{top:140px;left:75px}.bauble.b2{top:220px;right:75px}.bauble.b3{top:300px;left:115px}
-.gifts{grid-column:1/4;grid-row:1;display:flex;justify-content:center;align-items:end;gap:clamp(4px,2vw,20px);padding-bottom:12px;z-index:5;flex-wrap:wrap}
-.gift{--gift:#c84e4e;position:relative;width:clamp(76px,15vw,120px);height:clamp(72px,13vw,104px);border:0;background:transparent;cursor:pointer;transform-origin:bottom center;transition:transform .2s;filter:drop-shadow(0 7px 5px #0005);padding:0}
-.gift:hover,.gift:focus-visible{transform:translateY(-9px) rotate(-2deg);outline:none}
-.gift .box{position:absolute;bottom:0;left:5%;width:90%;height:72%;background:var(--gift);border:2px solid #ffffff38;border-radius:5px}
-.gift .lid{position:absolute;left:0;top:14%;width:100%;height:22%;background:color-mix(in srgb,var(--gift),white 16%);border-radius:5px;z-index:2;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.gift .ribbon-v{position:absolute;z-index:3;left:42%;top:14%;height:72%;width:16%;background:#f8d77e}
-.gift .ribbon-h{position:absolute;z-index:3;left:5%;top:39%;height:13%;width:90%;background:#f8d77e}
-.gift .bow{position:absolute;z-index:4;top:0;left:32%;font-size:30px;color:#f8d77e}
-.gift.opening .lid{transform:translate(24px,-70px) rotate(25deg);opacity:0}
-.gift.opening .ribbon-v,.gift.opening .ribbon-h,.gift.opening .bow{opacity:0;transition:opacity .25s}
-.gift .hint{position:absolute;bottom:-24px;left:0;width:100%;font:11px system-ui;color:#fff4d8;white-space:nowrap}
-.gift .emoji{position:absolute;z-index:6;left:0;right:0;top:18%;font-size:clamp(25px,5vw,43px);opacity:0;transform:translateY(25px) scale(.5);transition:all .7s .3s}
-.gift.revealed .emoji{opacity:1;transform:translateY(-58px) scale(1.2)}
-.note{display:none;max-width:620px;margin:38px auto 0;padding:24px 22px;background:#fff3d8;color:#4d3425;border-radius:5px;box-shadow:0 15px 40px #0005;transform:rotate(-1deg);animation:appear .8s both}
-.note.show{display:block}.note h2{font-size:30px;margin:0 0 12px}.note p{font:16px/1.65 system-ui;white-space:pre-line;margin:0}
-.tip{font:13px system-ui;color:#cbd9c8;margin:24px auto 0}
-#status{min-height:24px;font:14px system-ui;color:var(--gold);margin-top:12px}
-@keyframes twinkle{to{transform:scale(1.15) rotate(12deg);filter:brightness(1.4)}}
-@keyframes sway{to{transform:rotate(8deg)}}
-@keyframes appear{from{opacity:0;transform:translateY(30px) rotate(-4deg)}to{opacity:1;transform:translateY(0) rotate(-1deg)}}
-@media(max-width:600px){.scene{min-height:410px;grid-template-columns:1fr}.tree{height:350px}.tree-shape{border-left-width:120px;border-right-width:120px;border-bottom-width:300px}.tree-shape:before{left:-100px;top:90px;border-left-width:100px;border-right-width:100px;border-bottom-width:240px}.tree-shape:after{left:-78px;top:170px;border-left-width:78px;border-right-width:78px;border-bottom-width:180px}.gifts{gap:4px}.gift{width:75px;height:70px}.gift .hint{font-size:9px}.trunk{height:52px}}
+:root{--pine:#10251d;--pine2:#1d4434;--gold:#e7c77a;--cream:#fff8e9;--red:#9f3438}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 12%,#315d43 0,#173526 43%,#0b1913 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px}
+main{width:min(920px,92vw);margin:auto;padding:42px 0 70px;text-align:center;position:relative}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(34px,7vw,62px);font-weight:normal;margin:14px 0 8px;text-shadow:0 4px 24px #0008}
+.subtitle{font-size:17px;color:#e8dfc9;margin:0 auto 22px}
+.tree{width:220px;height:240px;margin:6px auto 5px;position:relative;filter:drop-shadow(0 10px 20px #0005)}
+.star{position:absolute;top:0;left:92px;color:var(--gold);font-size:36px;animation:twinkle 1.8s infinite alternate}
+.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #2e7650}
+.t1{top:34px;--w:48px;--h:76px}.t2{top:78px;--w:76px;--h:92px;border-bottom-color:#286444}.t3{top:130px;--w:105px;--h:92px;border-bottom-color:#20563d}
+.trunk{position:absolute;top:213px;left:99px;width:22px;height:25px;background:#795039}
+.orb{position:absolute;border-radius:50%;width:10px;height:10px;background:var(--gold);box-shadow:0 0 10px #e7c77a}.o1{top:85px;left:103px}.o2{top:133px;left:65px;background:#c65c55}.o3{top:157px;left:143px}.o4{top:185px;left:91px;background:#c65c55}
+.gifts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:2px auto 28px}
+.gift{border:0;cursor:pointer;width:76px;height:67px;position:relative;border-radius:5px;background:#a53d42;box-shadow:0 8px 18px #0005;transition:transform .25s}
+.gift:nth-child(2){background:#d0a94f}.gift:nth-child(3){background:#356e53}.gift:before{content:"";position:absolute;left:32px;top:0;width:12px;height:100%;background:#f5df9e}.gift:after{content:"";position:absolute;left:0;top:25px;width:100%;height:10px;background:#f5df9e}
+.gift span{position:absolute;z-index:2;top:-15px;left:18px;font-size:26px;color:#f5df9e}.gift:hover{transform:translateY(-8px) rotate(-3deg)}
+.panel{width:min(440px,100%);margin:0 auto;padding:24px;border:1px solid #d6bd7a66;background:#0c1d16cc;border-radius:14px;box-shadow:0 18px 55px #0005}
+.panel h2{font-weight:normal;margin:0 0 8px;font-size:25px}.panel p{font:14px/1.5 Arial,sans-serif;color:#d9d4c5}
+input{width:100%;padding:14px 16px;margin:12px 0;border-radius:7px;border:1px solid #c9b477;background:#fff9ed;color:#17241b;font-size:16px;text-align:center;letter-spacing:.08em}
+button.action{border:0;border-radius:7px;background:var(--gold);color:#18251c;padding:13px 22px;font: bold 13px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#error{color:#ffb4a9;min-height:20px;font:13px Arial,sans-serif}
+#letter{display:none;margin:34px auto 0;max-width:700px;text-align:left;background:#fff8e9;color:#332b20;padding:clamp(24px,6vw,54px);border-radius:3px;box-shadow:0 18px 60px #0008;animation:appear .7s ease}
+#letter h2{text-align:center;font-size:32px;font-weight:normal;color:#31543b;margin:0 0 26px}
+#letter p{font-size:17px;line-height:1.75;white-space:pre-line;margin:0 0 18px}
+.letter-actions{text-align:center;margin-top:26px}
+.small{font:11px Arial,sans-serif;color:#d8d1bd;margin-top:25px}
+@keyframes twinkle{to{transform:scale(1.2);text-shadow:0 0 18px #ffe6a0}}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<main class="wrap">
-  <div class="kicker">Una pequeña sorpresa para ti</div>
-  <h1>¡Feliz Año Nuevo!</h1>
-  <p class="sub">Debajo del árbol hay un regalo que lleva tu nombre.<br>Elige el que creas que es tuyo y descubre lo que esconde.</p>
-  <section class="scene" aria-label="Árbol de Navidad con regalos">
-    <div class="tree" aria-hidden="true">
-      <div class="star">★</div><div class="tree-shape"></div><div class="trunk"></div>
-      <div class="lights">•　•　•<br>　•　•<br>•　•　•</div>
-      <span class="bauble b1">🔴</span><span class="bauble b2">🟡</span><span class="bauble b3">🔵</span>
-    </div>
-    <div class="gifts" id="gifts"></div>
-  </section>
-  <div id="status" role="status">Toca un regalo para desenvolverlo.</div>
-  <section class="note" id="note">
-    <h2 id="letterTitle">Una carta para ti</h2>
-    <p id="letterText"></p>
-  </section>
-  <p class="tip">Consejo: prueba a tocar los regalos. Solo uno guarda tu sorpresa.</p>
-</main>
-<script>
-const params=new URLSearchParams(location.search);
-const giftId=(params.get('gift')||'moto').toLowerCase();
-const person=params.get('name')||'';
-const letters={
- moto:{label:'¿Ruge?',emoji:'🏍️',color:'#c84e4e',title:'Para quien siempre va sobre ruedas',text:'¡Feliz 2027!\\n\\nEste año quería regalarte algo un poco diferente. Gracias por las risas, los momentos compartidos y por ser esa persona tan especial.\\n\\nQue este año venga cargado de aventuras, buenos caminos y muchísimos motivos para sonreír.\\n\\nCon cariño.'},
- flor:{label:'¿Florece?',emoji:'🌷',color:'#b95b83',title:'Para alguien que hace florecer todo',text:'¡Feliz 2027!\\n\\nHay personas que hacen que todo a su alrededor sea un poquito más bonito. Tú eres una de ellas.\\n\\nGracias por estar, por los momentos y por todo lo bueno que aportas. Que este año te regale tantas cosas bonitas como las que tú das.\\n\\nCon cariño.'},
- libro:{label:'¿Una historia?',emoji:'📚',color:'#4c78a8',title:'Para quien siempre tiene una historia',text:'¡Feliz 2027!\\n\\nOjalá este nuevo año sea uno de esos capítulos que apetece releer: lleno de aventuras, sorpresas y personas que merecen la pena.\\n\\nGracias por formar parte de mi historia.\\n\\nCon cariño.'},
- musica:{label:'¿Suena bien?',emoji:'🎧',color:'#8563b2',title:'Para quien pone banda sonora',text:'¡Feliz 2027!\\n\\nGracias por todos los buenos momentos y por ponerle ritmo a tantos días. Ojalá este año venga con canciones increíbles, planes improvisados y recuerdos inolvidables.\\n\\nCon cariño.'},
- viaje:{label:'¿Aventura?',emoji:'✈️',color:'#3c9b91',title:'Para quien siempre quiere descubrir',text:'¡Feliz 2027!\\n\\nQue este año esté lleno de destinos nuevos, planes inesperados y aventuras que se conviertan en grandes recuerdos. Me alegra que formes parte de mi camino.\\n\\nCon cariño.'},
- estrella:{label:'¿Una sorpresa?',emoji:'✨',color:'#b78a36',title:'Una sorpresa solo para ti',text:'¡Feliz 2027!\\n\\nGracias por ser parte de mi vida y por todos los momentos que hemos compartido. Ojalá este nuevo año nos traiga muchos más.\\n\\nTe deseo lo mejor, hoy y siempre.\\n\\nCon cariño.'}
-};
-const order=['moto','flor','libro','musica','viaje','estrella'];
-const giftsEl=document.getElementById('gifts');
-order.forEach((id,i)=>{
- const item=letters[id],b=document.createElement('button');
- b.className='gift';b.style.setProperty('--gift',item.color);b.setAttribute('aria-label','Regalo '+item.label);
- b.innerHTML='<span class="bow">✿</span><span class="box"></span><span class="lid"></span><span class="ribbon-v"></span><span class="ribbon-h"></span><span class="emoji">'+item.emoji+'</span><span class="hint">'+item.label+'</span>';
- b.addEventListener('click',()=>{
-   if(id!==giftId){document.getElementById('status').textContent='Mmm... este no parece ser el tuyo. ¡Prueba con otro!';b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:280});return}
-   if(b.classList.contains('revealed'))return;
-   document.querySelectorAll('.gift').forEach(x=>x.disabled=true);
-   b.classList.add('opening');document.getElementById('status').textContent='¡Lo has encontrado! Desenvolviendo tu regalo...';
-   setTimeout(()=>{b.classList.add('revealed');document.getElementById('status').textContent='¡Sorpresa! Hay una carta para ti.';},650);
-   setTimeout(()=>{
-     const data=letters[giftId];document.getElementById('letterTitle').textContent=(person?person+', ':'')+data.title;
-     document.getElementById('letterText').textContent=data.text;
-     document.getElementById('note').classList.add('show');
-     document.getElementById('note').scrollIntoView({behavior:'smooth',block:'center'});
-   },1450);
- });
- giftsEl.appendChild(b);
+<body><main>
+<div class="eyebrow">Una pequeña sorpresa de fin de año</div>
+<h1>Hay un regalo para ti</h1>
+<p class="subtitle">Ocho regalos. Ocho historias. Una amistad que merece celebrarse.</p>
+<div class="tree" aria-hidden="true"><div class="star">✦</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div>
+<div class="gifts" aria-hidden="true"><div class="gift"><span>✦</span></div><div class="gift"><span>✦</span></div><div class="gift"><span>✦</span></div></div>
+<section class="panel" id="gate">
+<h2>Tu regalo te está esperando</h2>
+<p>Introduce el código que has recibido por WhatsApp para descubrir tu carta.</p>
+<form id="unlock"><input id="code" autocomplete="off" autocapitalize="characters" placeholder="CÓDIGO DE 16 CARACTERES" aria-label="Código personal" maxlength="19"><button class="action" type="submit">Abrir mi regalo</button></form>
+<div id="error" role="status"></div>
+</section>
+<article id="letter"><h2 id="recipient"></h2><div id="letterBody"></div><div class="letter-actions"><button class="action" id="download">Guardar mi carta en PDF</button></div></article>
+<p class="small">Hecho con cariño · Fin de año 2026</p>
+</main><script src="vault.js"></script><script>
+
+const form=document.getElementById('unlock');
+const codeInput=document.getElementById('code');
+const error=document.getElementById('error');
+let current=null;
+const fromHex=s=>Uint8Array.from(s.match(/.{1,2}/g).map(x=>parseInt(x,16)));
+async function tryUnlock(rawCode){
+  const entered=rawCode.trim().toUpperCase().replace(/[\s-]/g,'');
+  if(!/^[A-HJ-NP-Z2-9]{16}$/.test(entered)) return null;
+  for(const entry of VAULT){
+    const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(entered),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:fromHex(entry.salt),iterations:180000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+    try{
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromHex(entry.iv),additionalData:new TextEncoder().encode('fin-de-ano-2026-v1')},key,fromHex(entry.ciphertext));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }catch(_){}
+  }
+  return null;
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const submit=form.querySelector('button');
+  submit.disabled=true;submit.textContent='Comprobando…';error.textContent='';
+  try{
+    current=await tryUnlock(codeInput.value);
+    if(!current){error.textContent='Ese código no es válido. Comprueba que lo has escrito bien.';return;}
+    document.getElementById('recipient').textContent='Para '+current.name;
+    const body=document.getElementById('letterBody');body.replaceChildren();
+    current.paragraphs.forEach(t=>{const p=document.createElement('p');p.textContent=t;body.append(p)});
+    document.getElementById('letter').style.display='block';
+    document.getElementById('gate').style.display='none';
+    document.querySelector('.gifts').style.display='none';
+    document.querySelector('.tree').style.transform='scale(1.04)';
+    document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){error.textContent='No se ha podido abrir la carta. Prueba de nuevo.';}
+  finally{submit.disabled=false;submit.textContent='Abrir mi regalo';}
 });
-</script>
-</body>
-</html>
+document.getElementById('download').addEventListener('click',()=>{
+  if(!current)return;
+  const w=window.open('','_blank');
+  if(!w){alert('Permite las ventanas emergentes para generar tu PDF.');return;}
+  const paras=current.paragraphs.map(p=>'<p>'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')+'</p>').join('');
+  w.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><title>Carta para '+current.name+'</title><style>body{font-family:Georgia,serif;color:#332b20;max-width:680px;margin:55px auto;padding:20px}h1{text-align:center;color:#31543b;font-weight:normal;margin-bottom:38px}p{font-size:16px;line-height:1.8;margin:0 0 18px}@media print{body{margin:20mm auto}}</style><h1>Para '+current.name+'</h1>'+paras+'<script>window.onload=()=>window.print()<\\/script></html>');
+  w.document.close();
+});
+</script></body></html>
